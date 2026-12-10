@@ -1,4 +1,4 @@
-namespace Aino.Core.Enums;
+namespace Aino.Domain.Enums;
 
 public enum Role
 {

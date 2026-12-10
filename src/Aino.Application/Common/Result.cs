@@ -1,4 +1,4 @@
-namespace Aino.Core.Common;
+namespace Aino.Application.Common;
 
 public class Result
 {

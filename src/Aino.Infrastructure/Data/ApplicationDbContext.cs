@@ -1,4 +1,4 @@
-using Aino.Core.Entities;
+using Aino.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Aino.Infrastructure.Data;

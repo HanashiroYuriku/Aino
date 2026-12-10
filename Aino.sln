@@ -5,11 +5,13 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B5E890B0-8C9C-4817-B907-2BB7E9A8F57B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aino.Core", "src\Aino.Core\Aino.Core.csproj", "{4CC915CA-955F-4A29-9230-FE0AC862911E}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aino.Infrastructure", "src\Aino.Infrastructure\Aino.Infrastructure.csproj", "{FBB99DD1-215E-4F0D-B82D-529562019205}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aino.Web", "src\Aino.Web\Aino.Web.csproj", "{25C0F649-ACAB-41D0-A2E9-AF091D75977B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aino.Domain", "src\Aino.Domain\Aino.Domain.csproj", "{B78A9196-3762-4A2B-A65B-CE3EECFD7D47}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aino.Application", "src\Aino.Application\Aino.Application.csproj", "{2414C88E-A48B-48CE-8B62-16BE4CB5041D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,10 +22,6 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{4CC915CA-955F-4A29-9230-FE0AC862911E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4CC915CA-955F-4A29-9230-FE0AC862911E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4CC915CA-955F-4A29-9230-FE0AC862911E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4CC915CA-955F-4A29-9230-FE0AC862911E}.Release|Any CPU.Build.0 = Release|Any CPU
 		{FBB99DD1-215E-4F0D-B82D-529562019205}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{FBB99DD1-215E-4F0D-B82D-529562019205}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FBB99DD1-215E-4F0D-B82D-529562019205}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -32,10 +30,19 @@ Global
 		{25C0F649-ACAB-41D0-A2E9-AF091D75977B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{25C0F649-ACAB-41D0-A2E9-AF091D75977B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{25C0F649-ACAB-41D0-A2E9-AF091D75977B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B78A9196-3762-4A2B-A65B-CE3EECFD7D47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B78A9196-3762-4A2B-A65B-CE3EECFD7D47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B78A9196-3762-4A2B-A65B-CE3EECFD7D47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B78A9196-3762-4A2B-A65B-CE3EECFD7D47}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2414C88E-A48B-48CE-8B62-16BE4CB5041D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2414C88E-A48B-48CE-8B62-16BE4CB5041D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2414C88E-A48B-48CE-8B62-16BE4CB5041D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2414C88E-A48B-48CE-8B62-16BE4CB5041D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{4CC915CA-955F-4A29-9230-FE0AC862911E} = {B5E890B0-8C9C-4817-B907-2BB7E9A8F57B}
 		{FBB99DD1-215E-4F0D-B82D-529562019205} = {B5E890B0-8C9C-4817-B907-2BB7E9A8F57B}
 		{25C0F649-ACAB-41D0-A2E9-AF091D75977B} = {B5E890B0-8C9C-4817-B907-2BB7E9A8F57B}
+		{B78A9196-3762-4A2B-A65B-CE3EECFD7D47} = {B5E890B0-8C9C-4817-B907-2BB7E9A8F57B}
+		{2414C88E-A48B-48CE-8B62-16BE4CB5041D} = {B5E890B0-8C9C-4817-B907-2BB7E9A8F57B}
 	EndGlobalSection
 EndGlobal

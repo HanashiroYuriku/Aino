@@ -1,4 +1,4 @@
-using Aino.Core.Interfaces;
+using Aino.Application.Abstractions;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Aino.Infrastructure.Data;

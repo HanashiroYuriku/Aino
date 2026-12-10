@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain gak boleh punya dependensi apa pun (project maupun package) -->
+
+</Project>

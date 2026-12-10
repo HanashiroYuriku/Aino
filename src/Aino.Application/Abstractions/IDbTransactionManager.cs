@@ -1,4 +1,4 @@
-namespace Aino.Core.Interfaces;
+namespace Aino.Application.Abstractions;
 
 public interface IDbTransactionManager
 {

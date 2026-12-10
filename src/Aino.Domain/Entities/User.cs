@@ -1,6 +1,6 @@
-using Aino.Core.Enums;
+using Aino.Domain.Enums;
 
-namespace Aino.Core.Entities;
+namespace Aino.Domain.Entities;
 
 public class User : BaseEntity
 {

@@ -1,4 +1,4 @@
-namespace Aino.Core.Entities;
+namespace Aino.Domain.Entities;
 
 public abstract class BaseEntity<TId>
 {

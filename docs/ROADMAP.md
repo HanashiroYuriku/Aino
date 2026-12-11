@@ -15,12 +15,15 @@ Versi asli dikunci di tag `v1.0.0` + branch `v1`.
 | 2 | Pecah `Aino.Core` → `Aino.Domain` + `Aino.Application`, `Directory.Build.props` | ✅ `26fda92` |
 | 3 | `Aino.Application.Tests` + `Aino.ArchitectureTests` (xUnit v3, NetArchTest) | ✅ `26c5765` |
 | — | Handoff: ROADMAP, CLAUDE.md, `global.json` pin SDK 10 | ✅ |
-| 3.5 | Upgrade ke .NET 10 + ganti provider MySQL + Central Package Management | ⏳ berikutnya |
+| 3.5 | Upgrade ke .NET 10 + ganti provider MySQL + Central Package Management | ✅ |
 | 4 | README, CLAUDE.md final, ADR, panduan alur MVC, `.gitattributes` | ⏳ |
 | 5 | Fitur Register & Login (dikerjakan bertahap ala tutorial) | 🔜 |
 | 6+ | Modul opsional: Email → Export Excel → dst. | 🔜 |
 
-## Tahap 3.5 — Upgrade .NET 10 (siap dikerjakan)
+## Tahap 3.5 — Upgrade .NET 10 (✅ selesai)
+
+Hasil: `net10.0`, EF Core 10.0.16, `MySql.EntityFrameworkCore` 10.0.12 (driver `MySql.Data` 26.10.0), Serilog.AspNetCore 10.0.0 + enricher Environment/Thread, versi terpusat di `Directory.Packages.props`.
+Terverifikasi: build 0 warning, test 8/8, gak ada package rentan/deprecated, app start tanpa MySQL (`/` dan `/health` 200), log berisi MachineName + ThreadId.
 
 Alasan: runtime .NET 8 EOL sejak 10 Nov 2026; .NET 10 LTS sampai Nov 2028. Pomelo mentok di EF Core 9 (rilis terakhir 9.0.0, Agustus 2025), jadi provider harus diganti apa pun versi .NET-nya.
 
@@ -99,11 +102,13 @@ Langkah:
 | 6 | `DbTransactionManager` cuma `IDisposable` sinkron, belum siap execution strategy (retry) | Tahap 5 |
 | 7 | `Program.cs` `catch (Exception)` ikut nangkep `HostAbortedException` saat `dotnet ef` | Tahap 5 |
 | 8 | Password DB di `appsettings.json` → dokumentasikan `dotnet user-secrets` | Tahap 4 |
-| 9 | Enricher Serilog tanpa package | Tahap 3.5 |
+| 9 | ~~Enricher Serilog tanpa package~~ | ✅ Tahap 3.5 |
 | 10 | Belum ada `.gitattributes` (warning LF/CRLF) | Tahap 4 |
 | 11 | `/health` nampilin detail ke publik | nanti |
 | 12 | `User.MyProperty` sisa scaffold + stub `IAuthService.RegisterAsync()` | Tahap 5 |
 | 13 | Catatan dari Columbina: cek unik di validator rawan race → penjaga utama tetap unique index DB; constructor `User` belum jaga invariant | Tahap 5 (Aino) |
+| 14 | `appsettings.Development.json` masih pakai section `Logging` bawaan template, padahal logging udah diurus Serilog → section itu gak ngaruh apa-apa; ganti jadi override `Serilog:MinimumLevel` buat development | Tahap 4 |
+| 15 | `AspNetCore.HealthChecks.UI.Client` masih 9.0.0 (belum ada rilis 10); jalan normal di .NET 10, pantau rilis barunya | nanti |
 
 ## Catatan buat Tahap 5 (Register & Login)
 

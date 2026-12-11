@@ -1,6 +1,6 @@
 # Aino
-Template ASP.NET Core MVC, EF Core + MySQL, Serilog.
-Build pakai SDK .NET 10 (`global.json`), target framework saat ini `net8.0` (`Directory.Build.props`) — upgrade ke `net10.0` dijadwalkan di Tahap 3.5.
+Template ASP.NET Core MVC (.NET 10), EF Core 10 + MySQL (provider `MySql.EntityFrameworkCore`), Serilog.
+SDK di-pin di `global.json`, target framework di `Directory.Build.props`, versi package terpusat di `Directory.Packages.props` (csproj gak boleh nulis `Version`).
 
 **Status pengerjaan, keputusan yang udah disepakati, dan temuan improvement ada di [docs/ROADMAP.md](docs/ROADMAP.md). Baca itu dulu sebelum kerja.**
 

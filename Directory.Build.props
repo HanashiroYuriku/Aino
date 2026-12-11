@@ -2,7 +2,7 @@
 
   <!-- setting bareng buat semua project, biar gak diulang di tiap csproj -->
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>

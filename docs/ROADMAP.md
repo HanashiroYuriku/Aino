@@ -24,6 +24,15 @@ Versi asli dikunci di tag `v1.0.0` + branch `v1`.
 
 Alasan: runtime .NET 8 EOL sejak 10 Nov 2026; .NET 10 LTS sampai Nov 2028. Pomelo mentok di EF Core 9 (rilis terakhir 9.0.0, Agustus 2025), jadi provider harus diganti apa pun versi .NET-nya.
 
+Kenapa "semua 10" (bukan .NET 10 + EF Core 9 + Pomelo 9): Aino itu template buat belajar arsitektur, belum dipakai produksi. Jadi kelemahan provider Oracle (kurang populer, mungkin ada quirk) risikonya kecil, sementara untungnya gede: belajar stack yang sekarang (dokumentasi/tutorial EF Core udah versi 10), gak ada beban EOL, gak perlu override package.
+
+Jalur cadangan kalau provider Oracle bikin buntu: **.NET 10 + EF Core 9 + Pomelo 9.0.0 + `MySqlConnector` dipasang eksplisit ≥ 2.6.1** (udah diuji build di `net10.0`, 2026-12-11).
+- Wajib override `MySqlConnector`: Pomelo 9 narik 2.4.0 yang kena [GHSA-473q-m89c-ghf8](https://github.com/advisories/GHSA-473q-m89c-ghf8) (password bisa bocor ke MITM di mode TLS tanpa konfigurasi), ditambal di 2.6.1.
+- Jangan override ke `MySqlConnector` 3.x: beda major, Pomelo 9 di-compile buat 2.x → rawan error runtime.
+- Konsekuensi: EF Core 9 EOL (10 Nov 2026) dan Pomelo udah lama gak rilis. Database-nya tetap MySQL yang sama, jadi bolak-balik provider gak perlu migrasi data — cukup ganti provider di Infrastructure, cek mapping tipe (mis. Guid), generate ulang snapshot migration.
+
+Catatan lingkungan: di laptop kantor gak ada MySQL/Docker dan gak bisa dipasang. Yang bisa diverifikasi tanpa DB: build, test, generate migration, dan generate script SQL migration. Koneksi beneran (apply migration, jalanin app) dicek di laptop pribadi.
+
 Langkah:
 1. `Directory.Build.props`: `net8.0` → `net10.0`.
 2. Tambah `Directory.Packages.props` (Central Package Management, sama kayak Columbina); hapus `Version` dari tiap `PackageReference`.
@@ -31,7 +40,7 @@ Langkah:
 4. `DependencyInjection.cs`: `UseMySql(cs, ServerVersion.AutoDetect(cs))` → `UseMySQL(cs)` (sekalian hilang: koneksi DB saat startup).
 5. `Aino.Web`: `Microsoft.EntityFrameworkCore.Design` 10.x, Serilog.AspNetCore versi yang cocok .NET 10.
 6. Serilog: `appsettings.json` pakai enricher `WithMachineName`/`WithThreadId` tapi package-nya gak ada → tambah package (`Serilog.Enrichers.Environment`, `Serilog.Enrichers.Thread`) atau hapus dari config.
-7. Cek: `dotnet build` + `dotnet test --solution Aino.sln` hijau, C# Doctor hijau. Commit.
+7. Cek: `dotnet build` + `dotnet test --solution Aino.sln` hijau, `dotnet list package --vulnerable --include-transitive` bersih, C# Doctor hijau. Commit.
 
 ## Keputusan yang udah disepakati (nanti dibakukan jadi ADR di Tahap 4)
 
